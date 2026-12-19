@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YZ Atölyesi — Yapay Zekâyı Kullan. Ajanlarla Üret.</title>
+  <meta name="description" content="Sıfırdan yapay zekâ kullanımı, etkili prompt yazma ve Google Antigravity ile yapay zekâ ajanlarıyla proje geliştirme eğitimi.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    /* Tema tercihini sayfa çizilmeden önce uygula (yanıp sönmeyi önler) */
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('yz-atolye-v1') || '{}');
+        if (saved.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (saved.navCollapsed) document.documentElement.classList.add('nav-collapsed');
+      } catch (e) { /* localStorage kapalıysa varsayılan koyu tema */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">İçeriğe geç</a>
+
+  <header class="topbar">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menüyü aç / kapat" aria-controls="sidebar" aria-expanded="false" data-action="toggle-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="YZ Atölyesi ana sayfa">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="8" cy="9" r="3"/><circle cx="24" cy="9" r="3"/><circle cx="16" cy="23" r="3"/>
+        <path d="M10.5 10.5 14.5 21M21.5 10.5 17.5 21M11 9h10"/>
+      </svg>
+      <span>YZ Atölyesi</span>
+    </a>
+    <div class="topbar-progress" aria-label="Genel ilerleme">
+      <div class="bar"><span data-bind="overall-bar"></span></div>
+      <span class="mono" data-bind="overall-text">0/8</span>
+    </div>
+    <nav class="topbar-links" aria-label="Kısayollar">
+      <a href="#/prompt-lab" class="top-link">Prompt Lab</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-action="toggle-theme" aria-label="Açık temaya geç">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+
+  <div class="module-strip" data-bind="strip" aria-label="Modüller arası hızlı geçiş"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Eğitim navigasyonu">
+      <div class="sidebar-inner" data-bind="sidebar"></div>
+    </aside>
+    <div class="scrim" data-action="close-nav" hidden></div>
+    <main id="app" class="main" tabindex="-1"></main>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-bind="toast"></div>
+
+  <noscript>
+    <p class="noscript">Bu eğitim platformunun interaktif özellikleri için JavaScript'in açık olması gerekir.</p>
+  </noscript>
+
+  <!-- İçerik dosyaları (sırası önemli değil; app.js en son yüklenir) -->
+  <script src="assets/js/content/prompts.js" defer></script>
+  <script src="assets/js/content/quizzes.js" defer></script>
+  <script src="assets/js/content/module-01.js" defer></script>
+  <script src="assets/js/content/module-02.js" defer></script>
+  <script src="assets/js/content/module-03.js" defer></script>
+  <script src="assets/js/content/module-04.js" defer></script>
+  <script src="assets/js/content/module-05.js" defer></script>
+  <script src="assets/js/content/module-06.js" defer></script>
+  <script src="assets/js/content/module-07.js" defer></script>
+  <script src="assets/js/content/module-08.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
